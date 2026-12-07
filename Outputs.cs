@@ -43,6 +43,8 @@ while (true)
     Console.WriteLine(" 32 - banco excessão");
     Console.WriteLine(" 33 - files");
     Console.WriteLine(" 34 - Arquivos");
+    Console.WriteLine(" 35 - Arquivos 2");
+    Console.WriteLine(" 36 - Pastas");
 
     string className = Console.ReadLine();
 
@@ -942,6 +944,53 @@ while (true)
             }
             Console.Read();
 
+            break;
+        case "35":
+            string sourcePath35 = @"C:\Users\mathe\Documents\repositories\EstudoEmCSharp\file1.txt";
+            string targetPath35 = @"C:\Users\mathe\Documents\repositories\EstudoEmCSharp\file2.txt";
+            try
+            {
+                string[] lines35 = File.ReadAllLines(sourcePath35);
+                using (StreamWriter sw35 = File.AppendText(targetPath35))
+                {
+                    foreach (string line in lines35)
+                    {
+                        sw35.WriteLine(line.ToUpper());
+                    }
+                }
+            }
+
+            catch (IOException)
+            {
+                Console.WriteLine("An error ocurred ");
+            }
+            Console.Read();
+            break;
+        case "36":
+            string path36 = @"C:\Users\mathe\Documents\repositories\EstudoEmCSharp";
+            try
+            {
+               IEnumerable<string> folders = Directory.EnumerateDirectories(path36, "*.*", SearchOption.AllDirectories);
+                Console.WriteLine("FOLDERS: ");
+                foreach(string s in folders)
+                {
+                    Console.WriteLine(s);
+                }
+                IEnumerable<string> files36 = Directory.EnumerateFiles(path36, "*.*", SearchOption.AllDirectories);
+                Console.WriteLine("FILES: ");
+                foreach (string s in files36)
+                {
+                    Console.WriteLine(s);
+                }
+                Directory.CreateDirectory(path36 + @"newFolder");
+            }
+            catch(IOException e)
+            {
+                Console.WriteLine("An error ocurred");
+                Console.WriteLine(e.Message);
+
+            }
+            Console.Read();
             break;
         default:
             Console.WriteLine($"Classe '{className}' não encontrada.");
