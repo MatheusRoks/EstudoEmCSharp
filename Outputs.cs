@@ -45,6 +45,7 @@ while (true)
     Console.WriteLine(" 34 - Arquivos");
     Console.WriteLine(" 35 - Arquivos 2");
     Console.WriteLine(" 36 - Pastas");
+    Console.WriteLine(" 37 - Manipulando arquivos");
 
     string className = Console.ReadLine();
 
@@ -970,9 +971,9 @@ while (true)
             string path36 = @"C:\Users\mathe\Documents\repositories\EstudoEmCSharp";
             try
             {
-               IEnumerable<string> folders = Directory.EnumerateDirectories(path36, "*.*", SearchOption.AllDirectories);
+                IEnumerable<string> folders = Directory.EnumerateDirectories(path36, "*.*", SearchOption.AllDirectories);
                 Console.WriteLine("FOLDERS: ");
-                foreach(string s in folders)
+                foreach (string s in folders)
                 {
                     Console.WriteLine(s);
                 }
@@ -984,12 +985,60 @@ while (true)
                 }
                 Directory.CreateDirectory(path36 + @"newFolder");
             }
-            catch(IOException e)
+            catch (IOException e)
             {
                 Console.WriteLine("An error ocurred");
                 Console.WriteLine(e.Message);
 
             }
+            Console.Read();
+            break;
+        case "37":
+            try
+            {
+                Console.WriteLine("Entre com o caminho do arquivo: ");
+                string path37 = Console.ReadLine();
+                //C:\Users\mathe\Documents\repositories\EstudoEmCSharp\items.csv
+                if (!File.Exists(path37))
+                {
+                    Console.WriteLine("Arquivo não encontrado!");
+                    Console.Read();
+                    break;
+                }
+                string sourceDirectory = Path.GetDirectoryName(path37);
+                string outDirectory = Path.Combine(sourceDirectory, "out");
+
+                Directory.CreateDirectory(outDirectory);
+                string targetPath37 = Path.Combine(outDirectory, "summary.csv");
+
+                using (StreamWriter writer37 = new StreamWriter(targetPath37))
+                using (StreamReader reader = File.OpenText(path37))
+                {
+                    string line;
+
+                    while ((line = reader.ReadLine()) != null)
+                    {
+                        string[] fields = line.Split(',');
+                        Console.WriteLine($"Nome: {fields[0]}");
+                        Console.WriteLine($"Preço: {fields[1]}");
+                        Console.WriteLine($"Quantidade: {fields[2]}");
+                        string name37 = fields[0];
+                        double price37 = double.Parse(fields[1], CultureInfo.InvariantCulture);
+                        int quantity37 = int.Parse(fields[2]);
+
+                        double total = price37 * quantity37;
+                        writer37.WriteLine($"{name37},{total.ToString("F2", CultureInfo.InvariantCulture)}");
+
+                        Console.WriteLine($"{name37}: {total:F2}");
+                    }
+                }
+
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"An error occured {e}");
+            }
+            ;
             Console.Read();
             break;
         default:
