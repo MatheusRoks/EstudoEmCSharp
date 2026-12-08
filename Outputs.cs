@@ -1038,6 +1038,18 @@ while (true)
             ;
             Console.Read();
             break;
+        case "38":
+            Console.WriteLine("Dados do aluguel");
+            Console.WriteLine("Modelo ");
+            string modelo38 = Console.ReadLine();
+            Console.WriteLine("Momento de entrada: ");
+            DateTime Entrada = DateTime.Parse(Console.ReadLine());
+            Console.WriteLine("Saída: ");
+            DateTime Saida = DateTime.Parse(Console.ReadLine());
+
+            CarRental carRental = new CarRental(Entrada, Saida, new Vehicle(modelo38);
+            Console.Read();
+            break;
         
         default:
             Console.WriteLine($"Classe '{className}' não encontrada.");
