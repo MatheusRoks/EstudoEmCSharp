@@ -46,6 +46,7 @@ while (true)
     Console.WriteLine(" 35 - Arquivos 2");
     Console.WriteLine(" 36 - Pastas");
     Console.WriteLine(" 37 - Manipulando arquivos");
+    Console.WriteLine(" 38 - interfaces");
 
     string className = Console.ReadLine();
 
@@ -1007,10 +1008,8 @@ while (true)
                 }
                 string sourceDirectory = Path.GetDirectoryName(path37);
                 string outDirectory = Path.Combine(sourceDirectory, "out");
-
                 Directory.CreateDirectory(outDirectory);
                 string targetPath37 = Path.Combine(outDirectory, "summary.csv");
-
                 using (StreamWriter writer37 = new StreamWriter(targetPath37))
                 using (StreamReader reader = File.OpenText(path37))
                 {
@@ -1025,22 +1024,21 @@ while (true)
                         string name37 = fields[0];
                         double price37 = double.Parse(fields[1], CultureInfo.InvariantCulture);
                         int quantity37 = int.Parse(fields[2]);
-
                         double total = price37 * quantity37;
                         writer37.WriteLine($"{name37},{total.ToString("F2", CultureInfo.InvariantCulture)}");
-
                         Console.WriteLine($"{name37}: {total:F2}");
                     }
                 }
 
             }
-            catch (Exception e)
+            catch (IOException e)
             {
                 Console.WriteLine($"An error occured {e}");
             }
             ;
             Console.Read();
             break;
+        
         default:
             Console.WriteLine($"Classe '{className}' não encontrada.");
             break;
