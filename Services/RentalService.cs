@@ -9,15 +9,33 @@ namespace EstudoEmCSharp.Services
     {
 
         public double PricePerHour { get; private set; }
-        public double PricePerday { get; private set; }
+        public double PricePerDay { get; private set; }
 
-        public RentalService(double pricePerHour, double pricePerday)
+        private BrasilTaxService _brasilTaxService = new BrasilTaxService();
+
+        public RentalService(double pricePerHour, double pricePerDay)
         {
             PricePerHour = pricePerHour;
-            PricePerday = pricePerday;
+            PricePerDay = pricePerDay;
         }
 
-        public void ProcessInvoice(CarRental carRental) { }
+        public void ProcessInvoice(CarRental carRental)
+        {
+            TimeSpan duration = carRental.Finish.Subtract(carRental.Start);
+            double basicPayment = 0.0;
+            if (duration.TotalHours <= 12.0)
+            {
+                basicPayment = PricePerHour * Math.Ceiling(duration.TotalHours);
+            }
+            else
+            {
+                basicPayment = PricePerDay * Math.Ceiling(duration.TotalHours);
+            }
+
+            double tax = _brasilTaxService.Tax(basicPayment);
+
+            carRental.Invoice = new Invoice(basicPayment, tax);
+        }
 
     }
 }

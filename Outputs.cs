@@ -2,6 +2,7 @@
 using EstudoEmCSharp.Entities;
 using EstudoEmCSharp.Entities.Enums;
 using EstudoEmCSharp.Entities.Exceptions;
+using EstudoEmCSharp.Services;
 using System.Globalization;
 
 while (true)
@@ -1046,11 +1047,19 @@ while (true)
             DateTime Entrada = DateTime.Parse(Console.ReadLine());
             Console.WriteLine("Saída: ");
             DateTime Saida = DateTime.Parse(Console.ReadLine());
+            Console.WriteLine("Preço por hora: ");
+            double pricePerHour38 = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
+            Console.WriteLine("Preço por dia: ");
+            double pricePerDay38 = double.Parse(Console.ReadLine());
 
-            CarRental carRental = new CarRental(Entrada, Saida, new Vehicle(modelo38);
+            CarRental carRental = new CarRental(Entrada, Saida, new Vehicle(modelo38));
+            RentalService rentalService = new RentalService(pricePerHour38, pricePerDay38, new BrasilTaxService);
+
+            rentalService.ProcessInvoice(carRental);
+            Console.WriteLine(carRental.Invoice);
             Console.Read();
             break;
-        
+
         default:
             Console.WriteLine($"Classe '{className}' não encontrada.");
             break;
