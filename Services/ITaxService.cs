@@ -4,7 +4,8 @@ using System.Text;
 
 namespace EstudoEmCSharp.Services
 {
-    internal class ITaxService
+    interface ITaxService
     {
+        double Tax(double Amount);
     }
 }

@@ -48,6 +48,7 @@ while (true)
     Console.WriteLine(" 36 - Pastas");
     Console.WriteLine(" 37 - Manipulando arquivos");
     Console.WriteLine(" 38 - interfaces");
+    Console.WriteLine(" 39 - Contratos");
 
     string className = Console.ReadLine();
 
@@ -1053,10 +1054,34 @@ while (true)
             double pricePerDay38 = double.Parse(Console.ReadLine());
 
             CarRental carRental = new CarRental(Entrada, Saida, new Vehicle(modelo38));
-            RentalService rentalService = new RentalService(pricePerHour38, pricePerDay38, new BrasilTaxService);
+            RentalService rentalService = new RentalService(pricePerHour38, pricePerDay38, new BrasilTaxService());
 
             rentalService.ProcessInvoice(carRental);
             Console.WriteLine(carRental.Invoice);
+            Console.Read();
+            break;
+        case "39":
+
+            Console.WriteLine("Dados do contrato");
+            Console.WriteLine("Número do contrato: ");
+            int contractNumber39 = int.Parse(Console.ReadLine());
+            Console.WriteLine("Data do contrato: ");
+            DateTime contractDate39 = DateTime.Parse(Console.ReadLine());
+            Console.WriteLine("Valor total do contrato: ");
+            double contractAmount39 = double.Parse(Console.ReadLine(), CultureInfo.InvariantCulture);
+            Console.WriteLine("Número de meses: ");
+            int time39 = int.Parse(Console.ReadLine());
+
+            ContractClass contract39 = new ContractClass(contractNumber39, contractDate39, contractAmount39);
+            ContractService contractService39 = new ContractService(new PayPalTaxService());
+
+            contractService39.CaclculateInvoice(contract39, time39);
+
+            foreach (Installment installment39 in contract39.Installments)
+            {
+                Console.WriteLine(installment39);
+            }
+
             Console.Read();
             break;
 
