@@ -49,6 +49,8 @@ while (true)
     Console.WriteLine(" 37 - Manipulando arquivos");
     Console.WriteLine(" 38 - interfaces");
     Console.WriteLine(" 39 - Contratos");
+    Console.WriteLine(" 40 - icomparable");
+    Console.WriteLine(" 41 - icomparable emp");
 
     string className = Console.ReadLine();
 
@@ -1084,9 +1086,57 @@ while (true)
 
             Console.Read();
             break;
-
-        default:
-            Console.WriteLine($"Classe '{className}' não encontrada.");
+        case "40":
+            string path40 =  @"C:\Users\mathe\Documents\repositories\EstudoEmCSharp\names40.txt"; ;
+            try
+            {
+                using (StreamReader sr40 = File.OpenText(path40))
+                {
+                    List<string> list40 = new List<string>();
+                    while (!sr40.EndOfStream)
+                    {
+                        list40.Add(sr40.ReadLine());
+                    }
+                    list40.Sort();
+                    foreach (var item40 in list40)
+                    {
+                        Console.WriteLine(item40);
+                    }
+                }
+            }
+            catch (IOException e)
+            {
+                Console.WriteLine($"An error occurred {e}");
+            }
+            Console.Read();
             break;
+            case "41":
+                string path41 = @"C:\Users\mathe\Documents\repositories\EstudoEmCSharp\NomesCS.csv";
+                try
+                {
+                    using (StreamReader sr41 = File.OpenText(path41))
+                    {
+                        List<EmployeeCS> list41 = new List<EmployeeCS>();
+                        while (!sr41.EndOfStream)
+                        {
+                            list41.Add(new EmployeeCS(sr41.ReadLine()));
+                        }
+                        list41.Sort();
+                        foreach (var item41 in list41)
+                        {
+                            Console.WriteLine(item41);
+                        }
+                    }
+                }
+                catch (IOException e)
+                {
+                    Console.WriteLine($"An error occurred {e}");
+                }
+                Console.Read();
+                break;
+
+            default:
+                Console.WriteLine($"Classe '{className}' não encontrada.");
+                break;
+        }
     }
-}
